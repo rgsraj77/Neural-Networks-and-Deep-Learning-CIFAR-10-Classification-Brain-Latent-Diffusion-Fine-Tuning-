@@ -1,0 +1,65 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ---- Jupyter / notebooks ----
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ---- ML artifacts: data, weights, caches (big & regenerable) ----
+# Datasets (CIFAR-10, OASIS-3 NIfTI files, etc.)
+data/
+datasets/
+*.nii
+*.nii.gz
+# Cached latents / preprocessed tensors
+cache/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+# Logs, metrics, checkpoints
+runs/
+logs/
+checkpoints/
+outputs/
+wandb/
+*.log
+
+# ---- LaTeX build artifacts ----
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+*.toc
+
+# ---- Secrets / credentials (NEVER commit) ----
+.env
+*.key
+*.pem
+credentials.json
+secrets.yaml
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
