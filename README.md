@@ -55,3 +55,42 @@ PyTorch · torchvision · MONAI · ANTs · NumPy · bf16 mixed precision · LaTe
 ---
 
 > Academic coursework (ECS7026P, QMUL). CIFAR-10 and OASIS-3 are subject to their respective licences and data-use agreements.
+
+## How to run
+
+Both notebooks are designed for **Google Colab** (GPU runtime recommended:
+Runtime → Change runtime type → GPU) but run in any Jupyter environment.
+
+### Requirements
+
+```bash
+pip install torch torchvision monai numpy pandas matplotlib scikit-learn tqdm
+```
+
+### Part A — CIFAR-10 Attention CNN
+
+1. Open the Part A notebook and run all cells top-to-bottom.
+2. CIFAR-10 downloads automatically via `torchvision.datasets` — no manual
+   data setup needed.
+3. Full training of the ensemble is long on a single GPU; the notebook can be
+   run cell-by-cell to train a single model for a quicker reproduction
+   (single best model: 98.36% test accuracy).
+
+### Part B — Brain Latent Diffusion (OASIS-3)
+
+1. Requires the **OASIS-3** dataset — free access after registration at
+   [oasis-brains.org](https://sites.wustl.edu/oasisbrains/) (not redistributed
+   here for licensing reasons).
+2. Downloads the pretrained MONAI **Brain Latent Diffusion Model** and
+   fine-tunes it on the OASIS-3 cohort, then trains the downstream
+   3D DenseNet-121 classifier with and without synthetic volumes.
+3. Update the dataset paths in the configuration cell at the top of the
+   notebook before running.
+
+### Reproducibility
+
+- Fixed seed (42) and fixed train/validation/test splits as documented in the
+  report PDF.
+- Key result to reproduce: adding 400 synthetic volumes lifts the classifier's
+  AUC from 0.7153 to 0.7638 (+0.0485, p = 0.018, DeLong test) on 292 held-out
+  subjects.
